@@ -15,8 +15,9 @@ Keep `apps.json` at the root of the default branch of a public GitHub repository
     {
       "packageName": "org.example.tvapp",
       "name": "Example TV App",
-      "summary": "Uses Tsuyu to configure the TV app's home screen.",
-      "url": "https://example.org/tv-app"
+      "summary": "A customizable home screen for Android TV.",
+      "url": "https://example.org/tv-app",
+      "category": "personalization"
     }
   ]
 }
@@ -24,12 +25,12 @@ Keep `apps.json` at the root of the default branch of a public GitHub repository
 
 - Publish UTF-8 JSON up to 256 KiB with at most 200 entries. `apps: []` is a valid, empty list.
 - Use a unique Android package name within the list (up to 255 characters).
-- `name` (80 characters), `summary` (260) and `url` (1,024) must be nonempty and contain no control characters. Keep the summary plain text; say how the app uses Tsuyu or the Shizuku API.
+- `name` (80 characters), `summary` (260) and `url` (1,024) must be nonempty and contain no control characters. Keep the summary plain text and describe what the app does.
 - Link to the official store listing or project landing page on HTTPS. Pages must have a valid domain, without credentials or a direct APK link.
+- `category` is required and identifies one primary category: `tools` or `personalization`. These identifiers are stable; display labels and filtering are future Tsuyu functionality.
 
 ## Adding an official entry
 
-Submit a PR adding the entry and an evidence file named `verification/<packageName>.md`. Record the app and Tsuyu versions, when you tested, the TV and Android version in general terms, what you could do using the TV remote, and which feature worked through Tsuyu. Omit device identifiers and personal data. Emulator results may supplement the evidence.
+Submit a PR adding the entry and an evidence file named `verification/<packageName>.md`. Record the app and Tsuyu versions, when you tested, the Android version, what you could do using the TV remote or D-pad, and which feature worked through Tsuyu. Omit device identifiers and personal data.
 
-The official catalog starts empty until an app has documented verification on a TV.
-Official catalog of Android TV apps verified with Tsuyu
+Every official entry requires documented verification on an Android TV device or emulator before publication.
