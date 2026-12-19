@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = re.compile(r"[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+")
 CONTROL = re.compile(r"[\x00-\x1f\x7f-\x9f\u2028\u2029\u202a-\u202e\u2066-\u2069]")
+CATEGORIES = frozenset({"tools", "personalization"})
 
 
 def check(condition, message):
@@ -43,6 +44,8 @@ def validate(root):
         field(app, "name", 80)
         field(app, "summary", 260)
         pages.append(field(app, "url", 1024))
+        category = field(app, "category", 80)
+        check(category in CATEGORIES, f"Unknown category: {category}")
         evidence = root / "verification" / f"{package}.md"
         check(evidence.is_file() and evidence.read_text(encoding="utf-8").strip(), f"Missing verification: {package}")
     check_pages(pages)

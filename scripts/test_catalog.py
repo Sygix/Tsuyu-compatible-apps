@@ -15,18 +15,35 @@ class CatalogPagesTest(unittest.TestCase):
         evidence.mkdir()
         (evidence / "org.example.tvapp.md").write_text("Synthetic verification fixture.\n", encoding="utf-8")
 
-    def check_url(self, url):
+    def check_url(self, url, category="tools"):
         feed = {
             "schemaVersion": 1,
             "apps": [{
                 "packageName": "org.example.tvapp",
                 "name": "TV App",
-                "summary": "Uses Tsuyu on TV.",
+                "summary": "A useful TV app.",
                 "url": url,
             }],
         }
+        if category is not None:
+            feed["apps"][0]["category"] = category
         (self.root / "apps.json").write_text(json.dumps(feed), encoding="utf-8")
         validate(self.root)
+
+    def test_category_is_required_for_all_feeds(self):
+        self.check_url("https://example.org", "personalization")
+        with self.assertRaises(ValueError):
+            self.check_url("https://example.org", None)
+
+    def test_rejects_unknown_categories(self):
+        for category in ["other", "", "Tools", 1, ["tools"]]:
+            with self.subTest(category=category), self.assertRaises(ValueError):
+                self.check_url("https://example.org", category)
+
+    def test_missing_evidence_is_rejected(self):
+        (self.root / "verification" / "org.example.tvapp.md").unlink()
+        with self.assertRaises(ValueError):
+            self.check_url("https://example.org", "tools")
 
     def test_accepts_normalized_landing_pages(self):
         for url in [

@@ -1,4 +1,61 @@
 {
   "schemaVersion": 1,
-  "apps": []
+  "apps": [
+    {
+      "packageName": "fr.sygix.sygixos",
+      "name": "SygixOs",
+      "summary": "A beautiful, ad-free Android TV home screen that brings your apps and entertainment together.",
+      "url": "https://github.com/Sygix/SygixOs",
+      "category": "personalization"
+    },
+    {
+      "packageName": "io.github.ernisn.applingo",
+      "name": "Applingo",
+      "summary": "Choose and retain languages for individual apps.",
+      "url": "https://github.com/ernisn/Applingo",
+      "category": "personalization"
+    },
+    {
+      "packageName": "app.flicky",
+      "name": "Flicky",
+      "summary": "Discover and install open-source apps from F-Droid repositories on Android TV.",
+      "url": "https://github.com/mlm-games/flicky",
+      "category": "tools"
+    },
+    {
+      "packageName": "app.fluffy",
+      "name": "Fluffy",
+      "summary": "Browse and manage files and archives on Android TV.",
+      "url": "https://github.com/mlm-games/fluffy",
+      "category": "tools"
+    },
+    {
+      "packageName": "app.pwhs.universalinstaller",
+      "name": "Universal Installer",
+      "summary": "Install and uninstall Android apps, including split packages.",
+      "url": "https://github.com/pass-with-high-score/universal-installer",
+      "category": "tools"
+    },
+    {
+      "packageName": "com.voyagerfiles",
+      "name": "Voyager",
+      "summary": "Manage files on local storage and network shares.",
+      "url": "https://github.com/AlanHuang99/Voyager",
+      "category": "tools"
+    },
+    {
+      "packageName": "io.github.cyb3rl00m.prune",
+      "name": "Prune",
+      "summary": "Manage preinstalled apps and adjust device settings.",
+      "url": "https://github.com/cyb3rl00m/prune-debloater",
+      "category": "tools"
+    },
+    {
+      "packageName": "tv.lounge.launcher",
+      "name": "Lounge",
+      "summary": "An Android TV home screen for apps, entertainment and live TV.",
+      "url": "https://github.com/Gingerbreadfork/lounge",
+      "category": "personalization"
+    }
+  ]
 }
